@@ -27,6 +27,7 @@ wheels/
 htmlcov/
 *.sqlite3
 *.db
+*.zip
 
 # Node
 node_modules/
