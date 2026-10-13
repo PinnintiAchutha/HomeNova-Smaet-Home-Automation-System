@@ -1,4 +1,4 @@
-HomeNova – Smart Home Automation System
+*HomeNova – Smart Home Automation System* 
 
 HomeNova is a full-stack web application that allows users to monitor and control smart home devices through a single, user-friendly dashboard. It provides features such as lighting and fan control, automated device scheduling, energy consumption monitoring, simulated home security alerts, and activity tracking.
 
