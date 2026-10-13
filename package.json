@@ -1,0 +1,26 @@
+{
+  "name": "homenova-smart-home-automation",
+  "version": "1.0.0",
+  "description": "HomeNova - Production-grade Smart Home Automation System",
+  "main": "main.py",
+  "scripts": {
+    "start": "python main.py",
+    "build": "npm --prefix frontend run build",
+    "dev": "python main.py",
+    "test": "pytest backend/tests",
+    "frontend:dev": "npm --prefix frontend run dev",
+    "frontend:build": "npm --prefix frontend run build",
+    "backend:start": "python main.py"
+  },
+  "keywords": [
+    "smart-home",
+    "iot",
+    "fastapi",
+    "react",
+    "vite",
+    "automation",
+    "dashboard"
+  ],
+  "author": "HomeNova Team",
+  "license": "MIT"
+}
