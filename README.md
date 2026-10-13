@@ -92,7 +92,7 @@ HomeNova/
 │   │   └── main.py          # FastAPI application entry point
 │   ├── tests/               # Pytest automated test suite
 │   ├── requirements.txt
-│   └── .env.example
+│   └── example.env
 ├── frontend/
 │   ├── src/
 │   │   ├── components/      # Common cards, modals, controls, and tables

@@ -37,9 +37,14 @@ dist/
 dist-ssr/
 *.local
 
-# Environment variables
+# Environment variables and secrets
 .env
-.env.local
+.env.*
+.env*.local
+*.env.local
+*.env.development
+*.env.test
+*.env.production
 
 # OS
 Thumbs.db
