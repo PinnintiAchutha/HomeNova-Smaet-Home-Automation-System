@@ -226,4 +226,4 @@ All 11 unit & integration test suites verify:
 
 ## 7. License
 
-MIT License. Designed and crafted for HomeNova Smart Home Automation.
+Proprietary. All rights reserved. Designed and crafted for HomeNova Smart Home Automation.

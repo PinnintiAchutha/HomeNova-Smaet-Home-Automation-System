@@ -21,6 +21,6 @@
     "automation",
     "dashboard"
   ],
-  "author": "HomeNova Team",
-  "license": "MIT"
+  "private": true,
+  "license": "UNLICENSED"
 }
