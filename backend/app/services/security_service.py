@@ -8,10 +8,12 @@ from app.services.activity_service import log_activity
 from app.services.notification_service import create_notification
 
 def get_current_security_mode(db: Session) -> str:
+    """Function `get_current_security_mode` implementation."""
     setting = db.query(AppSetting).filter(AppSetting.key == "security_mode").first()
     return setting.value if setting else "disarmed"
 
 def set_security_mode(db: Session, mode: str) -> str:
+    """Function `set_security_mode` implementation."""
     valid_modes = ["disarmed", "armed_stay", "armed_away"]
     if mode not in valid_modes:
         raise ValueError(f"Invalid mode: {mode}. Must be one of {valid_modes}")
@@ -106,6 +108,7 @@ def evaluate_security_event_for_device(db: Session, device: Device, event_type: 
             )
 
 def get_security_status_data(db: Session) -> Dict[str, Any]:
+    """Function `get_security_status_data` implementation."""
     mode = get_current_security_mode(db)
     
     door_sensors = db.query(Device).filter(Device.type == "door_sensor").all()
