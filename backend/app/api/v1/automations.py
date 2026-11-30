@@ -16,6 +16,7 @@ from app.services.activity_service import log_activity
 router = APIRouter(prefix="/automations", tags=["Automations"])
 
 def to_automation_out(auto: Automation) -> AutomationOut:
+    """Function `to_automation_out` implementation."""
     return AutomationOut(
         id=auto.id,
         name=auto.name,
@@ -33,11 +34,13 @@ def to_automation_out(auto: Automation) -> AutomationOut:
 
 @router.get("", response_model=List[AutomationOut])
 def get_automations(db: Session = Depends(get_db)):
+    """Function `get_automations` implementation."""
     automations = db.query(Automation).order_by(Automation.id.asc()).all()
     return [to_automation_out(a) for a in automations]
 
 @router.post("", response_model=AutomationOut, status_code=status.HTTP_201_CREATED)
 def create_automation(auto_in: AutomationCreate, db: Session = Depends(get_db)):
+    """Function `create_automation` implementation."""
     auto = Automation(
         name=auto_in.name,
         description=auto_in.description,
@@ -57,6 +60,7 @@ def create_automation(auto_in: AutomationCreate, db: Session = Depends(get_db)):
 
 @router.get("/{automation_id}", response_model=AutomationOut)
 def get_automation(automation_id: int, db: Session = Depends(get_db)):
+    """Function `get_automation` implementation."""
     auto = db.query(Automation).filter(Automation.id == automation_id).first()
     if not auto:
         raise HTTPException(status_code=404, detail="Automation not found")
@@ -64,6 +68,7 @@ def get_automation(automation_id: int, db: Session = Depends(get_db)):
 
 @router.patch("/{automation_id}", response_model=AutomationOut)
 def update_automation(automation_id: int, auto_in: AutomationUpdate, db: Session = Depends(get_db)):
+    """Function `update_automation` implementation."""
     auto = db.query(Automation).filter(Automation.id == automation_id).first()
     if not auto:
         raise HTTPException(status_code=404, detail="Automation not found")
@@ -92,6 +97,7 @@ def update_automation(automation_id: int, auto_in: AutomationUpdate, db: Session
 
 @router.delete("/{automation_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_automation(automation_id: int, db: Session = Depends(get_db)):
+    """Function `delete_automation` implementation."""
     auto = db.query(Automation).filter(Automation.id == automation_id).first()
     if not auto:
         raise HTTPException(status_code=404, detail="Automation not found")
@@ -104,6 +110,7 @@ def delete_automation(automation_id: int, db: Session = Depends(get_db)):
 
 @router.post("/{automation_id}/execute", response_model=AutomationExecutionOut)
 def execute_automation_manually(automation_id: int, db: Session = Depends(get_db)):
+    """Function `execute_automation_manually` implementation."""
     auto = db.query(Automation).filter(Automation.id == automation_id).first()
     if not auto:
         raise HTTPException(status_code=404, detail="Automation not found")
@@ -113,6 +120,7 @@ def execute_automation_manually(automation_id: int, db: Session = Depends(get_db
 
 @router.get("/{automation_id}/history", response_model=List[AutomationExecutionOut])
 def get_automation_history(automation_id: int, db: Session = Depends(get_db)):
+    """Function `get_automation_history` implementation."""
     auto = db.query(Automation).filter(Automation.id == automation_id).first()
     if not auto:
         raise HTTPException(status_code=404, detail="Automation not found")
