@@ -19,6 +19,7 @@ DEFAULT_SETTINGS = {
 }
 
 def get_bundle(db: Session) -> SettingsBundle:
+    """Function `get_bundle` implementation."""
     records = db.query(AppSetting).all()
     setting_map = {r.key: r.value for r in records}
 
@@ -34,6 +35,7 @@ def get_bundle(db: Session) -> SettingsBundle:
     )
 
 def set_val(db: Session, key: str, val: str, desc: str = ""):
+    """Function `set_val` implementation."""
     record = db.query(AppSetting).filter(AppSetting.key == key).first()
     if not record:
         record = AppSetting(key=key, value=str(val), description=desc)
@@ -44,10 +46,12 @@ def set_val(db: Session, key: str, val: str, desc: str = ""):
 
 @router.get("", response_model=SettingsBundle)
 def get_settings(db: Session = Depends(get_db)):
+    """Function `get_settings` implementation."""
     return get_bundle(db)
 
 @router.patch("", response_model=SettingsBundle)
 def update_settings(update_in: SettingsUpdate, db: Session = Depends(get_db)):
+    """Function `update_settings` implementation."""
     if update_in.home_name is not None:
         set_val(db, "home_name", update_in.home_name, "User-configured home name")
     if update_in.timezone is not None:
@@ -70,6 +74,7 @@ def update_settings(update_in: SettingsUpdate, db: Session = Depends(get_db)):
 
 @router.post("/reset-defaults", response_model=SettingsBundle)
 def reset_settings_defaults(db: Session = Depends(get_db)):
+    """Function `reset_settings_defaults` implementation."""
     for k, v in DEFAULT_SETTINGS.items():
         set_val(db, k, v)
     log_activity(db, "system", "Reset settings to factory defaults", status="warning")
