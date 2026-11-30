@@ -18,6 +18,7 @@ from app.services.automation_engine import trigger_automations_by_event
 router = APIRouter(prefix="/devices", tags=["Devices"])
 
 def enrich_device_out(device: Device, db: Session) -> DeviceOut:
+    """Function `enrich_device_out` implementation."""
     room_name = None
     if device.room_id:
         room = db.query(Room).filter(Room.id == device.room_id).first()
@@ -36,6 +37,7 @@ def get_devices(
     search: Optional[str] = None,
     db: Session = Depends(get_db)
 ):
+    """Function `get_devices` implementation."""
     query = db.query(Device)
     if room_id is not None:
         query = query.filter(Device.room_id == room_id)
@@ -51,49 +53,58 @@ def get_devices(
 
 @router.post("", response_model=DeviceOut, status_code=status.HTTP_201_CREATED)
 def create_device(device_in: DeviceCreate, db: Session = Depends(get_db)):
+    """Function `create_device` implementation."""
     dev = device_service.create_device(db, device_in)
     return enrich_device_out(dev, db)
 
 @router.get("/{device_id}", response_model=DeviceOut)
 def get_device(device_id: int, db: Session = Depends(get_db)):
+    """Function `get_device` implementation."""
     dev = device_service.get_device_by_id(db, device_id)
     return enrich_device_out(dev, db)
 
 @router.patch("/{device_id}", response_model=DeviceOut)
 def update_device(device_id: int, device_in: DeviceUpdate, db: Session = Depends(get_db)):
+    """Function `update_device` implementation."""
     dev = device_service.update_device(db, device_id, device_in)
     return enrich_device_out(dev, db)
 
 @router.delete("/{device_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_device(device_id: int, db: Session = Depends(get_db)):
+    """Function `delete_device` implementation."""
     device_service.delete_device(db, device_id)
     return None
 
 @router.post("/{device_id}/turn-on", response_model=DeviceOut)
 def turn_on_device(device_id: int, db: Session = Depends(get_db)):
+    """Function `turn_on_device` implementation."""
     dev = device_service.set_device_power_state(db, device_id, turn_on=True)
     trigger_automations_by_event(db, "device_state", {"device_id": dev.id, "state": "on"})
     return enrich_device_out(dev, db)
 
 @router.post("/{device_id}/turn-off", response_model=DeviceOut)
 def turn_off_device(device_id: int, db: Session = Depends(get_db)):
+    """Function `turn_off_device` implementation."""
     dev = device_service.set_device_power_state(db, device_id, turn_on=False)
     trigger_automations_by_event(db, "device_state", {"device_id": dev.id, "state": "off"})
     return enrich_device_out(dev, db)
 
 @router.post("/{device_id}/brightness", response_model=DeviceOut)
 def set_brightness(device_id: int, req: BrightnessRequest, db: Session = Depends(get_db)):
+    """Function `set_brightness` implementation."""
     dev = device_service.set_device_brightness(db, device_id, req.brightness)
     trigger_automations_by_event(db, "device_state", {"device_id": dev.id, "state": "on" if dev.is_on else "off"})
     return enrich_device_out(dev, db)
 
 @router.post("/{device_id}/thermostat", response_model=DeviceOut)
 def set_thermostat(device_id: int, req: ThermostatRequest, db: Session = Depends(get_db)):
+    """Function `set_thermostat` implementation."""
     dev = device_service.set_thermostat_temperature(db, device_id, req.target_temperature)
     return enrich_device_out(dev, db)
 
 @router.post("/{device_id}/simulate", response_model=DeviceOut)
 def simulate_sensor(device_id: int, req: SensorSimulateRequest, db: Session = Depends(get_db)):
+    """Function `simulate_sensor` implementation."""
     dev = device_service.simulate_device_sensor_event(
         db=db,
         device_id=device_id,
