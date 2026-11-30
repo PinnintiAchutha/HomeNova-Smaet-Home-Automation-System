@@ -3,6 +3,7 @@ from sqlalchemy import Column, Integer, String, DateTime, Text
 from app.core.database import Base
 
 class ActivityLog(Base):
+    """Class `ActivityLog` implementation."""
     __tablename__ = "activity_logs"
 
     id = Column(Integer, primary_key=True, index=True)
