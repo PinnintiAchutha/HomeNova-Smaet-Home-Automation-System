@@ -7,6 +7,7 @@ from app.schemas.security import SecurityStatusOut
 from app.schemas.energy import EnergySummaryOut
 
 class DashboardSummaryOut(BaseModel):
+    """Class `DashboardSummaryOut` implementation."""
     home_name: str
     current_time: datetime
     total_devices: int
