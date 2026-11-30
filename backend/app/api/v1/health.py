@@ -8,6 +8,7 @@ router = APIRouter(tags=["Health"])
 @router.get("/health")
 def health_check(db: Session = Depends(get_db)):
     # Check DB connectivity
+    """Function `health_check` implementation."""
     db.execute(text("SELECT 1"))
     return {
         "status": "healthy",
