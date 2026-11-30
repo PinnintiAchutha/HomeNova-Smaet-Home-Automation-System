@@ -14,6 +14,7 @@ def get_activity_logs(
     limit: int = Query(50, ge=1, le=200),
     db: Session = Depends(get_db)
 ):
+    """Function `get_activity_logs` implementation."""
     query = db.query(ActivityLog)
     if event_type:
         query = query.filter(ActivityLog.event_type == event_type)
