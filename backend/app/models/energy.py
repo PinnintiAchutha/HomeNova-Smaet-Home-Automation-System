@@ -3,6 +3,7 @@ from sqlalchemy import Column, Integer, Float, DateTime, ForeignKey
 from app.core.database import Base
 
 class EnergyReading(Base):
+    """Class `EnergyReading` implementation."""
     __tablename__ = "energy_readings"
 
     id = Column(Integer, primary_key=True, index=True)
