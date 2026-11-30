@@ -2,6 +2,7 @@ from typing import Optional, Dict, Any
 from pydantic import BaseModel, Field
 
 class AppSettingOut(BaseModel):
+    """Class `AppSettingOut` implementation."""
     id: int
     key: str
     value: str
@@ -10,6 +11,7 @@ class AppSettingOut(BaseModel):
     model_config = {"from_attributes": True}
 
 class SettingsBundle(BaseModel):
+    """Class `SettingsBundle` implementation."""
     home_name: str = "HomeNova Sanctuary"
     timezone: str = "UTC"
     energy_tariff: float = 0.15
@@ -20,6 +22,7 @@ class SettingsBundle(BaseModel):
     temp_unit: str = "C"
 
 class SettingsUpdate(BaseModel):
+    """Class `SettingsUpdate` implementation."""
     home_name: Optional[str] = Field(None, min_length=1, max_length=100)
     timezone: Optional[str] = Field(None, max_length=50)
     energy_tariff: Optional[float] = Field(None, ge=0.01, le=5.0)
