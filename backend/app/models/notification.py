@@ -3,6 +3,7 @@ from sqlalchemy import Column, Integer, String, Boolean, DateTime, Text
 from app.core.database import Base
 
 class Notification(Base):
+    """Class `Notification` implementation."""
     __tablename__ = "notifications"
 
     id = Column(Integer, primary_key=True, index=True)
