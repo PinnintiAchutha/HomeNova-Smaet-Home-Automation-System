@@ -3,6 +3,7 @@ from typing import Optional
 from pydantic import BaseModel
 
 class NotificationOut(BaseModel):
+    """Class `NotificationOut` implementation."""
     id: int
     title: str
     message: str
