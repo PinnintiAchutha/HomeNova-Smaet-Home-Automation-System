@@ -17,6 +17,7 @@ router = APIRouter(prefix="/dashboard", tags=["Dashboard"])
 @router.get("/summary", response_model=DashboardSummaryOut)
 def get_dashboard_summary(db: Session = Depends(get_db)):
     # Home name
+    """Function `get_dashboard_summary` implementation."""
     setting = db.query(AppSetting).filter(AppSetting.key == "home_name").first()
     home_name = setting.value if setting else "HomeNova Sanctuary"
 
