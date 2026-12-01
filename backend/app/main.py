@@ -100,6 +100,7 @@ app.include_router(api_router, prefix=settings.API_V1_STR)
 
 @app.get("/")
 def root():
+    """Function `root` implementation."""
     return {
         "service": "HomeNova Smart Home API",
         "version": settings.VERSION,
