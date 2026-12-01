@@ -3,6 +3,7 @@ from pydantic_settings import BaseSettings
 from typing import List
 
 class Settings(BaseSettings):
+    """Class `Settings` implementation."""
     PROJECT_NAME: str = "HomeNova"
     VERSION: str = "1.0.0"
     API_V1_STR: str = "/api/v1"
