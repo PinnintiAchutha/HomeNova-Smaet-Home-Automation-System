@@ -14,15 +14,18 @@ router = APIRouter(prefix="/security", tags=["Security"])
 
 @router.get("/status", response_model=SecurityStatusOut)
 def get_security_status(db: Session = Depends(get_db)):
+    """Function `get_security_status` implementation."""
     return security_service.get_security_status_data(db)
 
 @router.post("/arm", response_model=SecurityStatusOut)
 def arm_security(req: SecurityArmRequest, db: Session = Depends(get_db)):
+    """Function `arm_security` implementation."""
     security_service.set_security_mode(db, req.mode)
     return security_service.get_security_status_data(db)
 
 @router.post("/disarm", response_model=SecurityStatusOut)
 def disarm_security(db: Session = Depends(get_db)):
+    """Function `disarm_security` implementation."""
     security_service.set_security_mode(db, "disarmed")
     return security_service.get_security_status_data(db)
 
@@ -32,6 +35,7 @@ def get_security_events(
     limit: int = Query(50, ge=1, le=200),
     db: Session = Depends(get_db)
 ):
+    """Function `get_security_events` implementation."""
     query = db.query(SecurityEvent)
     if severity:
         query = query.filter(SecurityEvent.severity == severity)
