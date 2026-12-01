@@ -13,6 +13,7 @@ from app.services.automation_engine import check_scheduled_automations, trigger_
 logger = logging.getLogger(__name__)
 
 class DeviceSimulator:
+    """Class `DeviceSimulator` implementation."""
     def __init__(self):
         self.is_running: bool = False
         self._task: Optional[asyncio.Task] = None
