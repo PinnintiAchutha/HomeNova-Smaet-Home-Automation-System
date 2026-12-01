@@ -15,6 +15,7 @@ from app.schemas.energy import (
 )
 
 def get_tariff_rate(db: Session) -> float:
+    """Function `get_tariff_rate` implementation."""
     setting = db.query(AppSetting).filter(AppSetting.key == "energy_tariff").first()
     if setting:
         try:
@@ -44,6 +45,7 @@ def record_energy_tick(db: Session, elapsed_seconds: float = 5.0):
     db.commit()
 
 def get_energy_summary(db: Session) -> EnergySummaryOut:
+    """Function `get_energy_summary` implementation."""
     tariff = get_tariff_rate(db)
     now = datetime.now(timezone.utc)
     start_today = datetime(now.year, now.month, now.day, tzinfo=timezone.utc)
@@ -87,6 +89,7 @@ def get_energy_summary(db: Session) -> EnergySummaryOut:
     )
 
 def get_energy_analytics(db: Session) -> EnergyAnalyticsOut:
+    """Function `get_energy_analytics` implementation."""
     tariff = get_tariff_rate(db)
     summary = get_energy_summary(db)
     now = datetime.now(timezone.utc)
