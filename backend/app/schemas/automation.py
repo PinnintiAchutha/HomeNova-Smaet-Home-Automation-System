@@ -3,6 +3,7 @@ from typing import Optional, Any, Dict
 from pydantic import BaseModel, Field
 
 class AutomationBase(BaseModel):
+    """Class `AutomationBase` implementation."""
     name: str = Field(..., min_length=1, max_length=150)
     description: Optional[str] = Field(None, max_length=255)
     is_enabled: bool = True
@@ -13,9 +14,11 @@ class AutomationBase(BaseModel):
     action_config: Dict[str, Any] = Field(default_factory=dict)
 
 class AutomationCreate(AutomationBase):
+    """Class `AutomationCreate` implementation."""
     pass
 
 class AutomationUpdate(BaseModel):
+    """Class `AutomationUpdate` implementation."""
     name: Optional[str] = Field(None, min_length=1, max_length=150)
     description: Optional[str] = None
     is_enabled: Optional[bool] = None
@@ -26,6 +29,7 @@ class AutomationUpdate(BaseModel):
     action_config: Optional[Dict[str, Any]] = None
 
 class AutomationExecutionOut(BaseModel):
+    """Class `AutomationExecutionOut` implementation."""
     id: int
     automation_id: int
     triggered_at: datetime
@@ -36,6 +40,7 @@ class AutomationExecutionOut(BaseModel):
     model_config = {"from_attributes": True}
 
 class AutomationOut(BaseModel):
+    """Class `AutomationOut` implementation."""
     id: int
     name: str
     description: Optional[str] = None
