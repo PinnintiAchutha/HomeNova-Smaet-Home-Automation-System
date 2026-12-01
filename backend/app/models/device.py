@@ -4,6 +4,7 @@ from sqlalchemy.orm import relationship
 from app.core.database import Base
 
 class Device(Base):
+    """Class `Device` implementation."""
     __tablename__ = "devices"
 
     id = Column(Integer, primary_key=True, index=True)
