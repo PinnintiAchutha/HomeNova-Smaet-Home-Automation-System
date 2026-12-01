@@ -3,6 +3,7 @@ from sqlalchemy import Column, Integer, String, DateTime, ForeignKey, Text
 from app.core.database import Base
 
 class SecurityEvent(Base):
+    """Class `SecurityEvent` implementation."""
     __tablename__ = "security_events"
 
     id = Column(Integer, primary_key=True, index=True)
