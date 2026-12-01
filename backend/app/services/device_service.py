@@ -23,6 +23,7 @@ DEFAULT_POWER_RATINGS = {
 }
 
 def determine_category(device_type: str) -> str:
+    """Function `determine_category` implementation."""
     return "sensor" if device_type in SENSOR_TYPES else "actuator"
 
 def update_device_power_calc(device: Device):
@@ -35,6 +36,7 @@ def update_device_power_calc(device: Device):
         device.current_power = round(device.power_rating, 2)
 
 def create_device(db: Session, device_in: DeviceCreate) -> Device:
+    """Function `create_device` implementation."""
     category = device_in.category or determine_category(device_in.type)
     power = device_in.power_rating if device_in.power_rating is not None else DEFAULT_POWER_RATINGS.get(device_in.type, 20.0)
 
@@ -75,6 +77,7 @@ def create_device(db: Session, device_in: DeviceCreate) -> Device:
     return device
 
 def get_devices(db: Session, room_id: Optional[int] = None, device_type: Optional[str] = None) -> List[Device]:
+    """Function `get_devices` implementation."""
     query = db.query(Device)
     if room_id is not None:
         query = query.filter(Device.room_id == room_id)
@@ -83,12 +86,14 @@ def get_devices(db: Session, room_id: Optional[int] = None, device_type: Optiona
     return query.order_by(Device.id.asc()).all()
 
 def get_device_by_id(db: Session, device_id: int) -> Device:
+    """Function `get_device_by_id` implementation."""
     device = db.query(Device).filter(Device.id == device_id).first()
     if not device:
         raise HTTPException(status_code=404, detail=f"Device with ID {device_id} not found")
     return device
 
 def update_device(db: Session, device_id: int, update_in: DeviceUpdate) -> Device:
+    """Function `update_device` implementation."""
     device = get_device_by_id(db, device_id)
     if update_in.name is not None:
         device.name = update_in.name
@@ -122,6 +127,7 @@ def update_device(db: Session, device_id: int, update_in: DeviceUpdate) -> Devic
     return device
 
 def delete_device(db: Session, device_id: int) -> bool:
+    """Function `delete_device` implementation."""
     device = get_device_by_id(db, device_id)
     name = device.name
     db.delete(device)
@@ -136,6 +142,7 @@ def delete_device(db: Session, device_id: int) -> bool:
     return True
 
 def set_device_power_state(db: Session, device_id: int, turn_on: bool) -> Device:
+    """Function `set_device_power_state` implementation."""
     device = get_device_by_id(db, device_id)
     if not device.is_online:
         raise HTTPException(status_code=400, detail=f"Device '{device.name}' is offline. Turn it online first.")
@@ -160,6 +167,7 @@ def set_device_power_state(db: Session, device_id: int, turn_on: bool) -> Device
     return device
 
 def set_device_brightness(db: Session, device_id: int, brightness: int) -> Device:
+    """Function `set_device_brightness` implementation."""
     device = get_device_by_id(db, device_id)
     if not device.is_online:
         raise HTTPException(status_code=400, detail=f"Device '{device.name}' is offline.")
@@ -188,6 +196,7 @@ def set_device_brightness(db: Session, device_id: int, brightness: int) -> Devic
     return device
 
 def set_thermostat_temperature(db: Session, device_id: int, target_temp: float) -> Device:
+    """Function `set_thermostat_temperature` implementation."""
     device = get_device_by_id(db, device_id)
     if not device.is_online:
         raise HTTPException(status_code=400, detail=f"Device '{device.name}' is offline.")
@@ -220,6 +229,7 @@ def simulate_device_sensor_event(
     is_open: Optional[bool] = None,
     is_online: Optional[bool] = None
 ) -> Device:
+    """Function `simulate_device_sensor_event` implementation."""
     device = get_device_by_id(db, device_id)
     now = datetime.now(timezone.utc)
 
