@@ -16,6 +16,7 @@ from app.services.security_service import get_current_security_mode
 _active_executions = set()
 
 def parse_config(raw_config) -> Dict[str, Any]:
+    """Function `parse_config` implementation."""
     if isinstance(raw_config, dict):
         return raw_config
     if isinstance(raw_config, str):
