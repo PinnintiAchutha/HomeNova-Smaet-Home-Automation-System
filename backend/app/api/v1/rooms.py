@@ -11,6 +11,7 @@ from app.services.activity_service import log_activity
 router = APIRouter(prefix="/rooms", tags=["Rooms"])
 
 def build_room_out(room: Room, db: Session) -> RoomOut:
+    """Function `build_room_out` implementation."""
     devices = db.query(Device).filter(Device.room_id == room.id).all()
     device_count = len(devices)
     active_count = sum(1 for d in devices if d.is_online and (d.is_on or d.current_power > 0 or d.motion_detected))
@@ -35,11 +36,13 @@ def build_room_out(room: Room, db: Session) -> RoomOut:
 
 @router.get("", response_model=List[RoomOut])
 def get_rooms(db: Session = Depends(get_db)):
+    """Function `get_rooms` implementation."""
     rooms = db.query(Room).order_by(Room.id.asc()).all()
     return [build_room_out(r, db) for r in rooms]
 
 @router.post("", response_model=RoomOut, status_code=status.HTTP_201_CREATED)
 def create_room(room_in: RoomCreate, db: Session = Depends(get_db)):
+    """Function `create_room` implementation."""
     existing = db.query(Room).filter(Room.name == room_in.name).first()
     if existing:
         raise HTTPException(status_code=400, detail=f"A room named '{room_in.name}' already exists.")
@@ -54,6 +57,7 @@ def create_room(room_in: RoomCreate, db: Session = Depends(get_db)):
 
 @router.get("/{room_id}")
 def get_room(room_id: int, db: Session = Depends(get_db)):
+    """Function `get_room` implementation."""
     room = db.query(Room).filter(Room.id == room_id).first()
     if not room:
         raise HTTPException(status_code=404, detail="Room not found")
@@ -71,6 +75,7 @@ def get_room(room_id: int, db: Session = Depends(get_db)):
 
 @router.patch("/{room_id}", response_model=RoomOut)
 def update_room(room_id: int, room_in: RoomUpdate, db: Session = Depends(get_db)):
+    """Function `update_room` implementation."""
     room = db.query(Room).filter(Room.id == room_id).first()
     if not room:
         raise HTTPException(status_code=404, detail="Room not found")
@@ -93,6 +98,7 @@ def update_room(room_id: int, room_in: RoomUpdate, db: Session = Depends(get_db)
 
 @router.delete("/{room_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_room(room_id: int, db: Session = Depends(get_db)):
+    """Function `delete_room` implementation."""
     room = db.query(Room).filter(Room.id == room_id).first()
     if not room:
         raise HTTPException(status_code=404, detail="Room not found")
