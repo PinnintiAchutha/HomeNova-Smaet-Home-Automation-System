@@ -4,6 +4,7 @@ from sqlalchemy.orm import relationship
 from app.core.database import Base
 
 class Room(Base):
+    """Class `Room` implementation."""
     __tablename__ = "rooms"
 
     id = Column(Integer, primary_key=True, index=True)
