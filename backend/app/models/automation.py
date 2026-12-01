@@ -4,6 +4,7 @@ from sqlalchemy.orm import relationship
 from app.core.database import Base
 
 class Automation(Base):
+    """Class `Automation` implementation."""
     __tablename__ = "automations"
 
     id = Column(Integer, primary_key=True, index=True)
@@ -29,6 +30,7 @@ class Automation(Base):
     executions = relationship("AutomationExecution", back_populates="automation", cascade="all, delete-orphan", order_by="desc(AutomationExecution.triggered_at)")
 
 class AutomationExecution(Base):
+    """Class `AutomationExecution` implementation."""
     __tablename__ = "automation_executions"
 
     id = Column(Integer, primary_key=True, index=True)
